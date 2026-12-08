@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020856-C99E-GraphRandomWalkEvolutionIsomorphism",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G=(V,E)$ be a finite connected simple undirected graph with at least two vertices. Write $a_{ij}$ for its adjacency matrix entries and $d_i=\\deg_G(i)$ for its vertex degrees. On the real vector space with basis $(e_i)_{i\\in V}$, define the two evolution algebras by\n$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}a_{ij}e_j\\quad\\text{in }A(G),$$\n$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}\\frac{a_{ij}}{d_i}e_j\\quad\\text{in }A_{RW}(G).$$\nBoth products extend bilinearly. Prove that\n$$A(G)\\cong A_{RW}(G)\\quad\\Longleftrightarrow\\quad G\\text{ is regular or biregular}.$$\nIsomorphism means a real linear bijection preserving multiplication. Regularity means all vertices have the same degree. Biregularity means that the vertex set is partitioned into two nonempty disjoint sets, every edge joins the two sets, and the degree is constant on each of the sets.",
+          "title": "Graphs versus random walks (Kaygorodov–Martín González–Viruel, Question 26)",
+          "value": "This would characterize exactly when degree-normalization of an undirected graph's adjacency evolution product preserves its real algebra isomorphism class, covering singular adjacency matrices as well as the previously settled nonsingular case."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是至少有两个顶点的有限连通无向简单图，邻接矩阵的元素记为 $a_{ij}$，顶点度数记为 $d_i=\\deg_G(i)$。在以 $(e_i)_{i\\in V}$ 为基的实向量空间上定义两个演化代数：\n$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}a_{ij}e_j\\quad\\text{（}A(G)\\text{）},$$\n$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}\\frac{a_{ij}}{d_i}e_j\\quad\\text{（}A_{RW}(G)\\text{）}。$$\n两种乘法均双线性延拓。证明\n$$A(G)\\cong A_{RW}(G)\\quad\\Longleftrightarrow\\quad G\\text{ 为正则图或双正则图}。$$\n这里的同构指保持乘法的实线性双射。正则图的所有顶点度数相同。双正则图的顶点集可以划分为两个非空且不相交的集合，每条边的两个端点分别属于这两个集合，并且每个集合内的顶点度数恒定。",
+          "title": "图与随机游走的演化代数同构（Kaygorodov–Martín González–Viruel 问题 26）",
+          "value": "这一命题精确刻画对无向图的邻接演化乘法作度数归一化后，何时得到与原代数实线性同构的演化代数，涵盖奇异邻接矩阵及此前已解决的非奇异情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.2.4, printed p. 24, Question 26 (Graphs versus random walks); arXiv:1710.10516v2, Conjecture 1, isomorphism clause.",
+        "path": "README.md",
+        "prior_credit": "Cadavid, Rodiño Montoya and Rodríguez explicitly conjecture the equivalence in Conjecture 1 of arXiv:1710.10516v2 (2018); Theorem 2.3 proves it for nonsingular graphs, Proposition 2.4 proves biregular sufficiency, and Proposition 2.5 gives necessity under a monomial-isomorphism hypothesis. Kaygorodov, Martín González and Viruel restate the general two-way isomorphism criterion in Question 26 of the 2026 survey. The full unrestricted real equivalence is recorded in the trureturing formal proof GraphEvolutionWalkIsomorphism.result at the cited fixed revision.",
+        "revision": "6a4c0d18c6b45935c0a942068d59ce13872b0bd5",
+        "sha256": "b68bb59de36588d00c876df14fab0b14353b53e4e62306cd4ea6cbd3b0723ae2"
+      },
+      "state": "preparing",
+      "target_digest": "7ccbb6675b85d24f1bb7a087cce88930a57ca3fed2c08c31a2187ef8f1ca59d0"
+    }
+  }
 }
