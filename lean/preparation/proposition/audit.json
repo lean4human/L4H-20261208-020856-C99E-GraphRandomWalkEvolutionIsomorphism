@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A loopless singleton has degree zero. In a connected graph on at least two vertices each vertex has positive degree, so the random walk is defined.",
+      "clause": "graph-domain",
+      "conclusion": "Both directions of the graph classification use the same graph and connectedness hypotheses.",
+      "definitions": "SimpleGraph is undirected and loopless. Its adjacency is a relation, so there is at most one edge between each pair.",
+      "dependencies": "Q26 explicitly requires finiteness and connectivity. Section 1.1 of Cadavid et al. specifies simple graphs and positive-length connectivity. The latter is recovered by walking to a neighbor and back at equal endpoints.",
+      "hypotheses": "The Mathlib connectedness hypothesis and nontrivial vertex type give a neighbor at each vertex, matching the positive-length walk convention of the source.",
+      "nonvacuity": "The one-edge graph on two vertices satisfies the hypotheses. The three-vertex path also does, with singular adjacency.",
+      "quantifiers": "Every finite nontrivial vertex type and every connected simple graph on it is quantified, with decidable relations available on finite carriers.",
+      "scope_and_credit": "The 2026 survey restates the finite graph scope of the isomorphism clause of Cadavid et al., arXiv:1710.10516v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At any vertex the diagonal entry is zero because the graph has no loops. Singular adjacency causes no difficulty in defining the product.",
+      "clause": "adjacency-product",
+      "conclusion": "The ith square in the adjacency algebra has kth coordinate equal to the ik adjacency entry.",
+      "definitions": "Pointwise multiplication gives zero on distinct coordinate basis vectors. Applying the transposed adjacency matrix to the pointwise square of a coordinate basis vector gives its source row.",
+      "dependencies": "Survey §1.7 and Cadavid et al. Definition 1.2 specify the adjacency construction. Mathlib supplies SimpleGraph.adjMatrix and Matrix.toLin'.",
+      "hypotheses": "The finite vertex basis identifies the real coordinate space with the vector space of the source. The construction uses the adjacency relation of the same graph.",
+      "nonvacuity": "For a one-edge graph the square of each basis vector is the basis vector at the opposite vertex.",
+      "quantifiers": "The product is defined over the reals for every graph in the domain and acts on every pair of real coordinate vectors.",
+      "scope_and_credit": "This clause represents A(G) of the survey and the earlier conjecture over the real field specified by Cadavid et al.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a biregular graph with unequal side degrees the transition matrix can be asymmetric. The index order in the Lean formula preserves source normalization.",
+      "clause": "walk-product",
+      "conclusion": "The coefficients of each basis square are the symmetric random-walk transition row for that vertex.",
+      "definitions": "Pointwise multiplication kills mixed basis products. Matrix.toLin' reads the j,i entry in the image of basis vector i, yielding the i-to-j transition probability.",
+      "dependencies": "Survey §1.7 and Cadavid et al. Definition 1.3 specify the transition matrix. Finiteness and the positive degree property make each row sum one.",
+      "hypotheses": "Connectedness and nontriviality imply all source degrees are positive. The degree is the number of neighbors of the source vertex.",
+      "nonvacuity": "On a three-vertex path the two leaf squares give the center with coefficient one. The center square gives each leaf with coefficient one half.",
+      "quantifiers": "Every pair of real coordinate vectors is accepted and each coefficient for source i and destination j uses the degree of i.",
+      "scope_and_credit": "The exact random-walk coefficients follow Cadavid et al., with the real-algebra convention stated after Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular adjacency leaves the class of candidate isomorphisms unrestricted. The graph with one edge already has the identity isomorphism.",
+      "clause": "algebra-isomorphism",
+      "conclusion": "The proposition expresses existence of an algebra isomorphism between A(G) and A_RW(G). Inversion gives the opposite orientation.",
+      "definitions": "A linear equivalence is a linear bijection with inverse. Its equality is exactly preservation of the two bilinear products.",
+      "dependencies": "Cadavid et al. Definition 2.1(ii) uses algebra isomorphism. Proposition 2.5 studies the special case with an isomorphism of monomial form.",
+      "hypotheses": "The domain and codomain are the same real coordinate space equipped with their respective adjacency and walk multiplications.",
+      "nonvacuity": "The multiplication products agree when the common degree is one, and degree scaling yields explicit isomorphisms on all regular graphs.",
+      "quantifiers": "The existential quantifier ranges over every real linear equivalence. The preservation equation is universal in both operands.",
+      "scope_and_credit": "The algebra-isomorphism clause of Cadavid et al. Conjecture 1 is exactly the relation appearing in the survey's Q26.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two side degrees may coincide. A connected regular bipartite graph may satisfy both alternatives.",
+      "clause": "degree-patterns",
+      "conclusion": "The disjunction captures precisely regularity and bipartiteness with a constant degree on each of the given sides.",
+      "definitions": "The witnesses cover every vertex, and IsBipartiteWith gives disjointness and guarantees that every edge crosses the two sides.",
+      "dependencies": "Cadavid et al. §1.1 defines biregularity using a bipartite graph and within-side degree constancy. Mathlib supplies the crossing and disjointness properties.",
+      "hypotheses": "Each side has a vertex and both side degrees are positive by connectedness and nontriviality of the graph.",
+      "nonvacuity": "A triangle supplies a regular example and the three-vertex path has side degrees one and two in its genuine bipartition.",
+      "quantifiers": "The regular case has one degree for all vertices. The biregular case has two existential sides with an independent constant degree on each.",
+      "scope_and_credit": "Q26 uses the same two degree patterns as Cadavid et al. Conjecture 1. Proposition 2.4 gives biregular sufficiency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arbitrary adjacency rank includes the connected singular cases that motivate the question and the settled nonsingular subdomain.",
+      "clause": "classification",
+      "conclusion": "Necessity extracts a degree pattern from an isomorphism. Sufficiency constructs an isomorphism in either degree pattern.",
+      "definitions": "The left side is existence of an arbitrary real algebra isomorphism and the right side is the disjunction of the two degree patterns.",
+      "dependencies": "Q26 states one equivalence. The fixed upstream result proves both implications with matching products, isomorphism relation and graph hypotheses.",
+      "hypotheses": "Both directions have the same hypotheses, including positive source degrees as a consequence of connectedness on a nontrivial carrier.",
+      "nonvacuity": "The singular adjacency of the three-vertex path gives a genuine biregular instance. A triangle with a pendant edge lies outside both degree patterns.",
+      "quantifiers": "The biconditional is asserted separately for each finite connected nontrivial simple undirected graph.",
+      "scope_and_credit": "The survey attributes the nonsingular case to Cadavid et al. The complete real equivalence is verified in the pinned trureturing declaration and its Blueprint Theorem 1.3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5fd18484045a46bfed5c48c3fdb5faea1fb9c20d387598795a2f789ace060643",
+  "repository": "lean4human/L4H-20261208-020856-C99E-GraphRandomWalkEvolutionIsomorphism",
+  "reviewer_operation": "site-review-S6K_Kpo8NcvR6QmaEhkQahT1mJJDV8rzwf4Iz_m_AKY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese readings match Question 26 in the survey and its constructions in §1.7 with the conventions of Cadavid et al. v2. The six audited clauses account for the graph domain, real products, all linear algebra isomorphisms, both degree patterns and the full equivalence. The null-homomorphism sentence of Cadavid et al. v2 Conjecture 1 is outside Question 26. No nonsingularity or monomial condition is imposed. The same correspondence is confirmed by compiling the proof adapter against the exact frozen target and the pinned theorem.",
+  "source_digest": "b68bb59de36588d00c876df14fab0b14353b53e4e62306cd4ea6cbd3b0723ae2",
+  "target_id": "proposition"
+}

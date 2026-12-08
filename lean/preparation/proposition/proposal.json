@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple undirected graph with at least two vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] [Nontrivial V]\n    (G : SimpleGraph V) [DecidableRel G.Adj], G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}a_{ij}e_j\\quad\\text{in }A(G),$$",
+      "id": "adjacency-product",
+      "lean_fragment": "(LinearMap.mul ℝ (V → ℝ)).compr₂ (Matrix.toLin' (G.adjMatrix ℝ)ᵀ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}\\frac{a_{ij}}{d_i}e_j\\quad\\text{in }A_{RW}(G).$$",
+      "id": "walk-product",
+      "lean_fragment": "(Matrix.toLin' (Matrix.of fun j i => G.adjMatrix ℝ i j / (G.degree i : ℝ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Isomorphism means a real linear bijection preserving multiplication.",
+      "id": "algebra-isomorphism",
+      "lean_fragment": "∃ f : (V → ℝ) ≃ₗ[ℝ] (V → ℝ), ∀ x y,\n    f (KMV26.graphProduct G x y) = KMV26.randomWalkProduct G (f x) (f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Regularity means all vertices have the same degree. Biregularity means that the vertex set is partitioned into two nonempty disjoint sets, every edge joins the two sets, and the degree is constant on each of the sets.",
+      "id": "degree-patterns",
+      "lean_fragment": "(∃ d : ℕ, G.IsRegularOfDegree d) ∨\n    (∃ s t : Set V, s.Nonempty ∧ t.Nonempty ∧ s ∪ t = Set.univ ∧\n      G.IsBipartiteWith s t ∧\n      (∃ r : ℕ, ∀ v ∈ s, G.degree v = r) ∧\n      (∃ q : ℕ, ∀ v ∈ t, G.degree v = q))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(G)\\cong A_{RW}(G)\\quad\\Longleftrightarrow\\quad G\\text{ is regular or biregular}.$$",
+      "id": "classification",
+      "lean_fragment": "(KMV26.isomorphic G ↔ KMV26.regularOrBiregular G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6a4c0d18c6b45935c0a942068d59ce13872b0bd5",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the full equivalence between real algebra isomorphism of the adjacency and symmetric random-walk products and the graph being regular or bipartite with constant degree on each side.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel restate the isomorphism question in arXiv:2610.22248v1, Question 26. Paula Cadavid, Mary Luz Rodiño Montoya and Pablo M. Rodríguez state the antecedent equivalence in arXiv:1710.10516v2, Conjecture 1, and establish the nonsingular case and partial general results. TrureTuring PR 35908 contains the full formal proof checked at revision 5946c2135a8058501e3e5253290a7f766ae1443c.",
+      "motivation": "Degree-normalizing the adjacency rows changes the multiplication of a graph's evolution algebra. Q26 asks when the resulting evolution algebra has the same real isomorphism class, including singular adjacency matrices.",
+      "statement": "Let $G=(V,E)$ be a finite connected simple undirected graph with at least two vertices. Write $a_{ij}$ for its adjacency matrix entries and $d_i=\\deg_G(i)$ for its vertex degrees. On the real vector space with basis $(e_i)_{i\\in V}$, define the two evolution algebras by\n$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}a_{ij}e_j\\quad\\text{in }A(G),$$\n$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}\\frac{a_{ij}}{d_i}e_j\\quad\\text{in }A_{RW}(G).$$\nBoth products extend bilinearly. Prove that\n$$A(G)\\cong A_{RW}(G)\\quad\\Longleftrightarrow\\quad G\\text{ is regular or biregular}.$$\nIsomorphism means a real linear bijection preserving multiplication. Regularity means all vertices have the same degree. Biregularity means that the vertex set is partitioned into two nonempty disjoint sets, every edge joins the two sets, and the degree is constant on each of the sets.",
+      "title": "Graphs versus random walks (Kaygorodov–Martín González–Viruel, Question 26)"
+    },
+    "zh": {
+      "contribution": "固定目标给出完整充要条件：图的邻接演化代数和对称随机游走演化代数在实数域上同构，当且仅当图是正则图或两个分部各自度数恒定的二部图。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 和 Antonio Viruel 在 arXiv:2610.22248v1 问题 26 重述了这个同构问题。Paula Cadavid、Mary Luz Rodiño Montoya 和 Pablo M. Rodríguez 在 arXiv:1710.10516v2 猜想 1 提出这一充要条件，并证明非奇异情形及若干一般性结论。TrureTuring PR 35908 给出了完整形式化证明，已在固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 上核验。",
+      "motivation": "把邻接矩阵的各行按出发顶点的度数归一化会改变演化代数的乘法。问题 26 问所得代数何时与原实演化代数同构，其中包括邻接矩阵奇异的情形。",
+      "statement": "设 $G=(V,E)$ 是至少有两个顶点的有限连通无向简单图，邻接矩阵的元素记为 $a_{ij}$，顶点度数记为 $d_i=\\deg_G(i)$。在以 $(e_i)_{i\\in V}$ 为基的实向量空间上定义两个演化代数：\n$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}a_{ij}e_j\\quad\\text{（}A(G)\\text{）},$$\n$$e_i e_j=0\\quad(i\\ne j),\\qquad e_i^2=\\sum_{j\\in V}\\frac{a_{ij}}{d_i}e_j\\quad\\text{（}A_{RW}(G)\\text{）}。$$\n两种乘法均双线性延拓。证明\n$$A(G)\\cong A_{RW}(G)\\quad\\Longleftrightarrow\\quad G\\text{ 为正则图或双正则图}。$$\n这里的同构指保持乘法的实线性双射。正则图的所有顶点度数相同。双正则图的顶点集可以划分为两个非空且不相交的集合，每条边的两个端点分别属于这两个集合，并且每个集合内的顶点度数恒定。",
+      "title": "图与随机游走的演化代数同构（Kaygorodov–Martín González–Viruel 问题 26）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-020856-C99E-GraphRandomWalkEvolutionIsomorphism",
+  "review_scope": {
+    "boundary_cases": "The source uses positive-length walks including from a vertex to itself. Mathlib connectedness on a nontrivial simple graph ensures positive degree and reproduces this convention. Side degrees can coincide.",
+    "correspondence": {
+      "conclusion": "The two real algebras are isomorphic if and only if G is regular or its vertices split into two nonempty disjoint sides with all edges crossing and constant degree on each side.",
+      "correspondence": "Pointwise multiplication followed by the specified transposed coefficient maps gives exactly the two basis products. The existential linear equivalence and the two degree predicates encode the two sides of the same biconditional.",
+      "definitions": "Each product has zero mixed basis products over the reals. In the square of the ith basis vector, the destination coefficient is the adjacency entry for A(G) or that entry divided by the degree of i for A_RW(G).",
+      "hypotheses": "The graph is finite, connected, simple and undirected. Nontriviality captures the graph convention of the source and guarantees positive degree. Adjacency rank is unrestricted.",
+      "reviewer": "site-review-S6K_Kpo8NcvR6QmaEhkQahT1mJJDV8rzwf4Iz_m_AKY",
+      "scope": "Q26 has the two implications of the first isomorphism sentence of Cadavid et al. v2 Conjecture 1. Its second sentence is a separate assertion about null homomorphisms. The survey gives partial results and the fixed TrureTuring declaration gives both directions.",
+      "source_statement": "Question 26 of arXiv:2610.22248v1, §2.2.4, printed p. 24 asks for the full isomorphism equivalence for finite connected graphs. Section 1.7 identifies the two algebras and attributes the problem to Cadavid et al."
+    },
+    "dependencies": "Cadavid et al. v2 §§1.1–1.2 and Definition 2.1(ii) give the graph, algebra and isomorphism conventions. The target imports Mathlib. The full formal proof is independently checkable at the pinned upstream revision.",
+    "domains": "All finite connected simple undirected graphs on at least two vertices, with real coordinate vector spaces, arbitrary adjacency rank and arbitrary multiplication-preserving real linear equivalences.",
+    "nonvacuity": "The one-edge graph is regular. The three-vertex path is bipartite with unequal side degrees and singular adjacency, so the target includes genuine biregular singular cases.",
+    "preparer": "site-publication-6a4c0d18c6b45935c0a942068d59ce13872b0bd5",
+    "reviewer": "site-review-S6K_Kpo8NcvR6QmaEhkQahT1mJJDV8rzwf4Iz_m_AKY",
+    "source_sha256": "b68bb59de36588d00c876df14fab0b14353b53e4e62306cd4ea6cbd3b0723ae2",
+    "target_digest": "7ccbb6675b85d24f1bb7a087cce88930a57ca3fed2c08c31a2187ef8f1ca59d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.2.4, printed p. 24, Question 26 (Graphs versus random walks); arXiv:1710.10516v2, Conjecture 1, isomorphism clause.",
+    "path": "README.md",
+    "prior_credit": "Cadavid, Rodiño Montoya and Rodríguez explicitly conjecture the equivalence in Conjecture 1 of arXiv:1710.10516v2 (2018); Theorem 2.3 proves it for nonsingular graphs, Proposition 2.4 proves biregular sufficiency, and Proposition 2.5 gives necessity under a monomial-isomorphism hypothesis. Kaygorodov, Martín González and Viruel restate the general two-way isomorphism criterion in Question 26 of the 2026 survey. The full unrestricted real equivalence is recorded in the trureturing formal proof GraphEvolutionWalkIsomorphism.result at the cited fixed revision.",
+    "revision": "6a4c0d18c6b45935c0a942068d59ce13872b0bd5",
+    "sha256": "b68bb59de36588d00c876df14fab0b14353b53e4e62306cd4ea6cbd3b0723ae2"
+  },
+  "source_digest": "b68bb59de36588d00c876df14fab0b14353b53e4e62306cd4ea6cbd3b0723ae2",
+  "sources": {
+    "README.md": {
+      "sha256": "b68bb59de36588d00c876df14fab0b14353b53e4e62306cd4ea6cbd3b0723ae2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe products below are adapted from trureturing, Apache-2.0,\nrevision 5946c2135a8058501e3e5253290a7f766ae1443c.\n-/\n\nopen scoped Matrix\n\n/-- The adjacency evolution product of a finite simple graph. -/\nnoncomputable def KMV26.graphProduct {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : (V → ℝ) →ₗ[ℝ] (V → ℝ) →ₗ[ℝ] (V → ℝ) :=\n  (LinearMap.mul ℝ (V → ℝ)).compr₂ (Matrix.toLin' (G.adjMatrix ℝ)ᵀ)\n\n/-- The symmetric random-walk evolution product, normalized by the source degree. -/\nnoncomputable def KMV26.randomWalkProduct {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : (V → ℝ) →ₗ[ℝ] (V → ℝ) →ₗ[ℝ] (V → ℝ) :=\n  (LinearMap.mul ℝ (V → ℝ)).compr₂\n    (Matrix.toLin' (Matrix.of fun j i => G.adjMatrix ℝ i j / (G.degree i : ℝ)))\n\n/-- Existence of an arbitrary real linear equivalence preserving the two products. -/\ndef KMV26.isomorphic {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  ∃ f : (V → ℝ) ≃ₗ[ℝ] (V → ℝ), ∀ x y,\n    f (KMV26.graphProduct G x y) = KMV26.randomWalkProduct G (f x) (f y)\n\n/-- Regularity or biregularity, with a genuine bipartition in the latter case. -/\ndef KMV26.regularOrBiregular {V : Type} [Fintype V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  (∃ d : ℕ, G.IsRegularOfDegree d) ∨\n    (∃ s t : Set V, s.Nonempty ∧ t.Nonempty ∧ s ∪ t = Set.univ ∧\n      G.IsBipartiteWith s t ∧\n      (∃ r : ℕ, ∀ v ∈ s, G.degree v = r) ∧\n      (∃ q : ℕ, ∀ v ∈ t, G.degree v = q))\n\n/-- Kaygorodov, Martín González and Viruel, Question 26. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] [Nontrivial V]\n    (G : SimpleGraph V) [DecidableRel G.Adj], G.Connected →\n      (KMV26.isomorphic G ↔ KMV26.regularOrBiregular G)\n",
+    "state": "preparing",
+    "target_digest": "7ccbb6675b85d24f1bb7a087cce88930a57ca3fed2c08c31a2187ef8f1ca59d0"
+  },
+  "target_id": "proposition"
+}

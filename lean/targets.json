@@ -24,6 +24,30 @@
           "value": "这一命题精确刻画对无向图的邻接演化乘法作度数归一化后，何时得到与原代数实线性同构的演化代数，涵盖奇异邻接矩阵及此前已解决的非奇异情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The source uses positive-length walks including from a vertex to itself. Mathlib connectedness on a nontrivial simple graph ensures positive degree and reproduces this convention. Side degrees can coincide.",
+        "correspondence": {
+          "conclusion": "The two real algebras are isomorphic if and only if G is regular or its vertices split into two nonempty disjoint sides with all edges crossing and constant degree on each side.",
+          "correspondence": "Pointwise multiplication followed by the specified transposed coefficient maps gives exactly the two basis products. The existential linear equivalence and the two degree predicates encode the two sides of the same biconditional.",
+          "definitions": "Each product has zero mixed basis products over the reals. In the square of the ith basis vector, the destination coefficient is the adjacency entry for A(G) or that entry divided by the degree of i for A_RW(G).",
+          "hypotheses": "The graph is finite, connected, simple and undirected. Nontriviality captures the graph convention of the source and guarantees positive degree. Adjacency rank is unrestricted.",
+          "reviewer": "site-review-S6K_Kpo8NcvR6QmaEhkQahT1mJJDV8rzwf4Iz_m_AKY",
+          "scope": "Q26 has the two implications of the first isomorphism sentence of Cadavid et al. v2 Conjecture 1. Its second sentence is a separate assertion about null homomorphisms. The survey gives partial results and the fixed TrureTuring declaration gives both directions.",
+          "source_statement": "Question 26 of arXiv:2610.22248v1, §2.2.4, printed p. 24 asks for the full isomorphism equivalence for finite connected graphs. Section 1.7 identifies the two algebras and attributes the problem to Cadavid et al."
+        },
+        "dependencies": "Cadavid et al. v2 §§1.1–1.2 and Definition 2.1(ii) give the graph, algebra and isomorphism conventions. The target imports Mathlib. The full formal proof is independently checkable at the pinned upstream revision.",
+        "domains": "All finite connected simple undirected graphs on at least two vertices, with real coordinate vector spaces, arbitrary adjacency rank and arbitrary multiplication-preserving real linear equivalences.",
+        "evidence": {
+          "audit_sha256": "b0c5c6518dccb6f4af4af6cd2e571304ae180c71010679b423b15b49d1243ba1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5fd18484045a46bfed5c48c3fdb5faea1fb9c20d387598795a2f789ace060643"
+        },
+        "nonvacuity": "The one-edge graph is regular. The three-vertex path is bipartite with unequal side degrees and singular adjacency, so the target includes genuine biregular singular cases.",
+        "preparer": "site-publication-6a4c0d18c6b45935c0a942068d59ce13872b0bd5",
+        "reviewer": "site-review-S6K_Kpo8NcvR6QmaEhkQahT1mJJDV8rzwf4Iz_m_AKY",
+        "source_sha256": "b68bb59de36588d00c876df14fab0b14353b53e4e62306cd4ea6cbd3b0723ae2",
+        "target_digest": "7ccbb6675b85d24f1bb7a087cce88930a57ca3fed2c08c31a2187ef8f1ca59d0"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "6a4c0d18c6b45935c0a942068d59ce13872b0bd5",
         "sha256": "b68bb59de36588d00c876df14fab0b14353b53e4e62306cd4ea6cbd3b0723ae2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ccbb6675b85d24f1bb7a087cce88930a57ca3fed2c08c31a2187ef8f1ca59d0"
     }
   }
